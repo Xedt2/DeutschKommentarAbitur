@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Kommentar – Meisterkurs Abitur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f4f0e8;
+    --cream: #ede8da;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --red: #b5341a;
+    --blue: #8b4513;
+    --blue-light: #2a5a8c;
+    --green: #1a4a2a;
+    --sidebar-w: 280px;
+    --serif: 'Playfair Display', Georgia, serif;
+    --body: 'Source Serif 4', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+    /* surface variables for easy dark mode */
+    --bg: var(--paper);
+    --bg-alt: var(--cream);
+    --text-main: #2a2a2a;
+    --text-muted: #444;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.15);
+    --card-bg: #ffffff;
+    --sidebar-bg: var(--ink);
+    --sidebar-text: var(--paper);
+    --infobox-bg: #ffffff;
+    --table-hover: rgba(201,168,76,0.06);
+    --shadow: rgba(0,0,0,0.08);
+  }
+
+  html.dark {
+    --ink: #f2ede2;
+    --paper: #131109;
+    --cream: #1a1810;
+    --gold: #e0b84e;
+    --gold-light: #f0d070;
+    --red: #ff7055;
+    --blue: #e8955a;
+    --blue-light: #5aabde;
+    --green: #6ed898;
+    --bg: #131109;
+    --bg-alt: #1a1810;
+    --text-main: #e8e2d2;
+    --text-muted: #b0a890;
+    --border: rgba(255,255,255,0.12);
+    --border-strong: rgba(255,255,255,0.22);
+    --card-bg: #211f16;
+    --sidebar-bg: #0a0900;
+    --sidebar-text: #f2ede2;
+    --infobox-bg: #211f16;
+    --table-hover: rgba(224,184,78,0.10);
+    --shadow: rgba(0,0,0,0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* hide scrollbars everywhere */
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; -ms-overflow-style: none; }
+
+  /* custom text selection */
+  ::selection {
+    background: rgba(201, 168, 76, 0.35);
+    color: #1a0e00;
+  }
+  html.dark ::selection {
+    background: rgba(232, 149, 90, 0.40);
+    color: #fff8ee;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ─── SIDEBAR ─── */
+  #sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+    border-right: 3px solid var(--gold);
+    transition: background 0.3s;
+  }
+
+  #sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  #sidebar-header .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  #sidebar-header h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--sidebar-text);
+  }
+
+  #progress-bar-wrap {
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  #progress-bar-wrap .prog-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  #progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  #nav-list {
+    list-style: none;
+    padding: 12px 0;
+    flex: 1;
+  }
+
+  #nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    color: rgba(244,240,232,0.55);
+    text-decoration: none;
+    font-family: var(--body);
+    font-size: 13.5px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  html.dark #nav-list li a {
+    color: rgba(232,226,212,0.5);
+  }
+
+  #nav-list li a:hover,
+  #nav-list li a.active {
+    color: var(--sidebar-text);
+    background: rgba(201,168,76,0.1);
+    border-left-color: var(--gold);
+  }
+
+  #nav-list li a .nav-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    min-width: 20px;
+  }
+
+  #nav-list li.nav-section {
+    padding: 14px 24px 4px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.4);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  #main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    background: #0d0b07;
+    color: #f2ede2;
+    padding: 80px 80px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--gold);
+  }
+
+  html.dark #hero {
+    background: #070600;
+  }
+
+  #hero::after {
+    content: 'KOMMENTAR';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--serif);
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: 20px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  #hero .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #hero .kicker::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  #hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 84px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 24px;
+    color: #ffffff;
+  }
+
+  #hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  #hero .subtitle {
+    font-family: var(--body);
+    font-size: 18px;
+    color: rgba(242,237,226,0.72);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border: 1px solid;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-gold { border-color: var(--gold); color: var(--gold); }
+  .badge-paper { border-color: rgba(244,240,232,0.3); color: rgba(244,240,232,0.6); }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 70px 80px;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section:nth-child(even) {
+    background: var(--bg-alt);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold);
+    padding-top: 8px;
+    min-width: 32px;
+  }
+
+  .section-title-wrap {}
+
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section h3 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    margin: 36px 0 16px;
+    color: var(--blue);
+    border-left: 4px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .section h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    color: var(--ink);
+  }
+
+  .section p {
+    margin-bottom: 18px;
+    max-width: 780px;
+    color: var(--text-main);
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pullquote {
+    border-left: 5px solid var(--gold);
+    background: #0d0b07;
+    color: #f2ede2;
+    padding: 28px 32px;
+    margin: 32px 0;
+    border-radius: 0 4px 4px 0;
+    max-width: 780px;
+  }
+
+  .pullquote p {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #f2ede2 !important;
+    margin: 0;
+  }
+
+  .pullquote cite {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  /* ─── INFO BOX ─── */
+  .infobox {
+    background: var(--infobox-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    padding: 24px 28px;
+    margin: 28px 0;
+    max-width: 780px;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .infobox.gold { border-top-color: var(--gold); }
+  .infobox.red { border-top-color: var(--red); }
+  .infobox.green { border-top-color: var(--green); }
+
+  .infobox-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .infobox.gold .infobox-title { color: var(--gold); }
+  .infobox.red .infobox-title { color: var(--red); }
+  .infobox.green .infobox-title { color: var(--green); }
+
+  .infobox p { max-width: none; color: var(--text-main); }
+
+  /* ─── STRUCTURE VISUAL ─── */
+  .structure-visual {
+    max-width: 720px;
+    margin: 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .struct-block {
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .struct-block:hover { transform: translateX(4px); }
+
+  .struct-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+  }
+
+  .struct-content {
+    flex: 1;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-left: none;
+    background: var(--infobox-bg);
+  }
+
+  .struct-block:nth-child(1) .struct-label { background: var(--blue); }
+  .struct-block:nth-child(2) .struct-label { background: #2a5c3a; }
+  .struct-block:nth-child(3) .struct-label { background: #5c2a1a; }
+  .struct-block:nth-child(4) .struct-label { background: var(--blue); }
+
+  .struct-content h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    margin-top: 0;
+  }
+
+  .struct-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+  }
+
+  .struct-detail {
+    display: none;
+    padding: 16px 22px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-left: none;
+    font-size: 14px;
+  }
+
+  .struct-detail.open { display: block; }
+
+  .struct-detail ul { padding-left: 20px; }
+  .struct-detail ul li { margin-bottom: 6px; color: var(--text-main); }
+
+  /* ─── ARGUMENTATION TYPES ─── */
+  .arg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 780px;
+    margin: 28px 0;
+  }
+
+  .arg-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .arg-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .arg-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .arg-card.type-fakt::before { background: var(--blue); }
+  .arg-card.type-norm::before { background: var(--red); }
+  .arg-card.type-auth::before { background: var(--gold); }
+  .arg-card.type-ind::before { background: var(--green); }
+  .arg-card.type-anal::before { background: #6a1a6a; }
+  .arg-card.type-prog::before { background: #1a5a5a; }
+
+  .arg-card-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .arg-card h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .arg-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    max-width: none;
+    line-height: 1.5;
+  }
+
+  .arg-card .example {
+    background: var(--bg-alt);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-main);
+    border-left: 3px solid var(--border-strong);
+    line-height: 1.5;
+  }
+
+  /* ─── OPERATOR TABLE ─── */
+  .operator-table {
+    width: 100%;
+    max-width: 780px;
+    border-collapse: collapse;
+    margin: 28px 0;
+    background: var(--card-bg);
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .operator-table thead {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+  }
+
+  .operator-table thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .operator-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .operator-table tbody tr:hover { background: var(--table-hover); }
+
+  .operator-table tbody td {
+    padding: 13px 18px;
+    font-size: 14.5px;
+    vertical-align: top;
+    color: var(--text-main);
+  }
+
+  .operator-table tbody td:first-child {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist {
+    list-style: none;
+    max-width: 780px;
+    margin: 20px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 4px;
+  }
+
+  .checklist li:hover { background: var(--table-hover); }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--gold);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .checklist li.checked .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .checklist li.checked > span {
+    text-decoration: line-through;
+    color: #888;
+  }
+
+  .checklist li > span {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-main);
+  }
+
+  /* ─── PHRASE BOX ─── */
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    max-width: 780px;
+    margin: 28px 0;
+  }
+
+  .phrase-category {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .phrase-cat-header {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .phrase-list {
+    list-style: none;
+    padding: 8px 0;
+  }
+
+  .phrase-list li {
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phrase-list li:hover { background: var(--table-hover); }
+
+  .phrase-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ─── EXAMPLE KOMMENTAR ─── */
+  .example-text {
+    max-width: 780px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px 40px;
+    margin: 28px 0;
+    position: relative;
+    box-shadow: 0 4px 20px var(--shadow);
+    font-family: var(--body);
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .example-text .ex-label {
+    position: absolute;
+    top: -13px;
+    left: 24px;
+    background: var(--gold);
+    color: white;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  .example-text .ex-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .example-text p { max-width: none; color: var(--text-main); margin-bottom: 14px; }
+
+  .example-text .annotation {
+    display: inline;
+    background: rgba(201,168,76,0.2);
+    border-bottom: 2px solid var(--gold);
+    cursor: help;
+    position: relative;
+  }
+
+  .annotation-tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 3px;
+    z-index: 10;
+    font-family: var(--mono);
+    letter-spacing: 0.5px;
+    pointer-events: none;
+  }
+
+  .annotation:hover .annotation-tip { display: block; }
+
+  /* ─── QUIZ ─── */
+  .quiz-wrap {
+    max-width: 780px;
+    margin: 28px 0;
+  }
+
+  .quiz-q {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .quiz-q.correct { border-color: #2a8a2a; }
+  .quiz-q.wrong { border-color: var(--red); }
+
+  .quiz-q-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .quiz-options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-opt {
+    padding: 10px 16px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14.5px;
+    color: var(--text-main);
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .quiz-opt:hover:not(.disabled) { border-color: var(--gold); background: var(--table-hover); }
+  .quiz-opt.selected-correct { border-color: #2a8a2a; background: rgba(42,138,42,0.08); color: #1a5a1a; font-weight: 600; }
+  .quiz-opt.selected-wrong { border-color: var(--red); background: rgba(181,52,26,0.08); color: var(--red); }
+  .quiz-opt.reveal-correct { border-color: #2a8a2a; background: rgba(42,138,42,0.06); color: #1a5a1a; }
+
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    display: none;
+    border-radius: 3px;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(42,138,42,0.1); color: #1a5a1a; }
+  .quiz-feedback.wrong-fb { background: rgba(181,52,26,0.1); color: var(--red); }
+
+  .quiz-score-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    display: none;
+  }
+
+  .quiz-score-bar.show { display: flex; }
+
+  .quiz-score-bar .score-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .quiz-score-bar .score-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(244,240,232,0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ─── FEHLER TABLE ─── */
+  .fehler-grid {
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 28px 0;
+  }
+
+  .fehler-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .fehler-bad, .fehler-good {
+    padding: 16px 20px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .fehler-bad {
+    background: rgba(181,52,26,0.08);
+    border-right: 1px solid var(--border);
+    color: var(--red);
+  }
+
+  .fehler-good {
+    background: rgba(26,74,42,0.08);
+    color: var(--green);
+  }
+
+  .fehler-bad::before {
+    content: '✗ ';
+    color: var(--red);
+    font-weight: bold;
+  }
+
+  .fehler-good::before {
+    content: '✓ ';
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  /* ─── POINTS SYSTEM ─── */
+  .punkte-table {
+    max-width: 780px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin: 28px 0;
+  }
+
+  .punkte-header {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr;
+    padding: 14px 20px;
+    gap: 20px;
+  }
+
+  .punkte-header span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .punkte-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr;
+    padding: 12px 20px;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.15s;
+  }
+
+  .punkte-row:hover { background: var(--table-hover); }
+
+  .punkte-row .crit { font-size: 14.5px; color: var(--text-main); }
+  .punkte-row .pct { font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
+  .punkte-row .pts { font-family: var(--mono); font-size: 14px; color: var(--blue); font-weight: 700; }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    max-width: 680px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .tl-dot {
+    width: 58px;
+    height: 58px;
+    background: var(--ink);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .tl-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    flex: 1;
+  }
+
+  .tl-content h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .tl-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: none;
+    line-height: 1.5;
+  }
+
+  /* ─── TABS ─── */
+  .tabs-wrap {
+    max-width: 780px;
+    margin: 28px 0;
+  }
+
+  .tab-buttons {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    gap: 0;
+  }
+
+  .tab-btn {
+    padding: 10px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+
+  .tab-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .tab-content-wrap {}
+
+  .tab-pane {
+    display: none;
+    padding: 24px 0;
+  }
+
+  .tab-pane.active { display: block; }
+
+  /* ─── FOOTER ─── */
+  #footer {
+    background: #0d0b07;
+    color: rgba(242,237,226,0.45);
+    padding: 36px 80px;
+    font-family: var(--mono);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ─── SCROLLTOP ─── */
+  #scroll-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    background: #0d0b07;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 3px;
+  }
+
+  #scroll-top.show { opacity: 1; }
+
+  /* ─── HIGHLIGHT SPAN ─── */
+  .hl { background: rgba(201,168,76,0.25); padding: 0 2px; }
+  .hl-red { background: rgba(181,52,26,0.15); padding: 0 2px; }
+  .hl-green { background: rgba(26,74,42,0.12); padding: 0 2px; }
+  .hl-blue { background: rgba(26,58,92,0.12); padding: 0 2px; }
+
+  strong { font-weight: 700; color: var(--ink); }
+  em { font-style: italic; }
+  code { font-family: var(--mono); background: var(--bg-alt); padding: 1px 5px; font-size: 13.5px; }
+
+  /* ─── DARK MODE overrides ─── */
+  html.dark .hl  { background: rgba(224,184,78,0.22); }
+  html.dark .hl-red  { background: rgba(255,112,85,0.20); }
+  html.dark .hl-green { background: rgba(110,216,152,0.18); }
+  html.dark .hl-blue  { background: rgba(126,200,240,0.18); }
+  html.dark .annotation { background: rgba(224,184,78,0.20); border-bottom-color: var(--gold); }
+  html.dark .pullquote { border-left-color: var(--gold); }
+  /* ── headings: always bright white in dark mode ── */
+  html.dark #hero h1        { color: #ffffff !important; }
+  html.dark #hero .subtitle { color: rgba(255,255,255,0.82) !important; }
+  html.dark #sidebar-header h2 { color: #ffffff !important; }
+  html.dark .section h2     { color: #f8f3e8 !important; }
+  html.dark .section h3     { color: #e8955a !important; }
+  html.dark .section h4     { color: #f8f3e8 !important; }
+  html.dark .struct-content h4 { color: #f8f3e8 !important; }
+  html.dark .arg-card h4    { color: #f8f3e8 !important; }
+  html.dark .tl-content h4  { color: #f8f3e8 !important; }
+  html.dark .quiz-q-text    { color: #f8f3e8 !important; }
+  html.dark .infobox-title  { /* inherits from colour classes */ }
+  html.dark .section-kicker { color: var(--gold); }
+  html.dark .tl-dot { background: #0a0900; border-color: var(--gold); color: var(--gold); }
+  html.dark .infobox p  { color: #e8e2d2 !important; }
+  html.dark .fehler-bad  { background: rgba(255,112,85,0.12); color: #ff9070; }
+  html.dark .fehler-good { background: rgba(110,216,152,0.12); color: #7ee8a8; }
+  html.dark .fehler-bad::before  { color: #ff7055; }
+  html.dark .fehler-good::before { color: #6ed898; }
+  html.dark .quiz-feedback.correct-fb { background: rgba(110,216,152,0.14); color: #6ed898; }
+  html.dark .quiz-feedback.wrong-fb   { background: rgba(255,112,85,0.14);  color: #ff8060; }
+  html.dark .quiz-opt.selected-correct { border-color: #6ed898; background: rgba(110,216,152,0.12); color: #6ed898; }
+  html.dark .quiz-opt.selected-wrong   { border-color: #ff7055; background: rgba(255,112,85,0.12);  color: #ff8060; }
+  html.dark .quiz-opt.reveal-correct   { border-color: #6ed898; background: rgba(110,216,152,0.10); color: #6ed898; }
+  html.dark .quiz-q.correct { border-color: #6ed898; }
+  html.dark .quiz-q.wrong   { border-color: #ff7055; }
+  html.dark #footer { background: #0a0900; }
+  html.dark #scroll-top { background: #0a0900; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    :root { --sidebar-w: 0px; }
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    .section { padding: 50px 28px; }
+    #hero { padding: 50px 28px; }
+    #footer { padding: 28px; flex-direction: column; gap: 12px; }
+    .fehler-item { grid-template-columns: 1fr; }
+    .phrase-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #hero > * {
+    animation: fadeInUp 0.7s ease forwards;
+  }
+
+  #hero .kicker { animation-delay: 0.1s; opacity: 0; }
+  #hero h1 { animation-delay: 0.25s; opacity: 0; }
+  #hero .subtitle { animation-delay: 0.4s; opacity: 0; }
+  #hero .badge-row { animation-delay: 0.55s; opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <div class="label">Abitur Vorbereitung</div>
+    <h2>Der Kommentar<br>Meisterkurs</h2>
+    <button id="dark-toggle" onclick="toggleDark()" title="Dark Mode umschalten" style="margin-top:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.35);color:var(--gold);padding:7px 14px;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:3px;width:100%;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+      <span id="dark-icon">🌙</span><span id="dark-label">Dark Mode</span>
+    </button>
+  </div>
+  <div id="progress-bar-wrap">
+    <div class="prog-label"><span>Fortschritt</span><span id="prog-pct">0%</span></div>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+  </div>
+  <ul id="nav-list">
+    <li class="nav-section">Grundlagen</li>
+    <li><a href="#s1"><span class="nav-num">01</span> Was ist ein Kommentar?</a></li>
+    <li><a href="#s2"><span class="nav-num">02</span> Aufbau & Struktur</a></li>
+    <li><a href="#s3"><span class="nav-num">03</span> Die Einleitung</a></li>
+    <li><a href="#s4"><span class="nav-num">04</span> Der Hauptteil</a></li>
+    <li><a href="#s5"><span class="nav-num">05</span> Der Schluss</a></li>
+    <li class="nav-section">Argumentation</li>
+    <li><a href="#s6"><span class="nav-num">06</span> Argumentationstypen</a></li>
+    <li><a href="#s7"><span class="nav-num">07</span> Argumentationsstrategien</a></li>
+    <li><a href="#s8"><span class="nav-num">08</span> Sprachliche Mittel</a></li>
+    <li class="nav-section">Sprache & Stil</li>
+    <li><a href="#s9"><span class="nav-num">09</span> Formulierungshilfen</a></li>
+    <li><a href="#s10"><span class="nav-num">10</span> Übergänge & Kohäsion</a></li>
+    <li class="nav-section">Praxis</li>
+    <li><a href="#s11"><span class="nav-num">11</span> Vollbeispiel annotiert</a></li>
+    <li><a href="#s12"><span class="nav-num">12</span> Typische Fehler</a></li>
+    <li><a href="#s13"><span class="nav-num">13</span> Bewertungskriterien</a></li>
+    <li><a href="#s14"><span class="nav-num">14</span> Schreibplan & Zeitmanagement</a></li>
+    <li><a href="#s15"><span class="nav-num">15</span> Wissenstest</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- HERO -->
+<div id="hero">
+  <div class="kicker">Deutsch Abitur · Textproduktion</div>
+  <h1>Der <em>perfekte</em><br>Kommentar</h1>
+  <p class="subtitle">Von null auf 15 Punkte. Alles, was du wissen musst – von der Grunddefinition bis zur Profi-Strategie. Kein Lehrstoff wird ausgelassen.</p>
+  <div class="badge-row">
+    <span class="badge badge-gold">15 Abschnitte</span>
+    <span class="badge badge-paper">Annotiertes Beispiel</span>
+    <span class="badge badge-paper">Wissenstest</span>
+    <span class="badge badge-paper">Formulierungshilfen</span>
+  </div>
+</div>
+
+<!-- ── S1: WAS IST EIN KOMMENTAR ── -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Grundlagen</div>
+      <h2>Was ist ein<br>Kommentar?</h2>
+    </div>
+  </div>
+
+  <p>Der <strong>Kommentar</strong> ist eine journalistische Textsorte, in der du als Autorin oder Autor klar und begründet deinen eigenen <strong>Standpunkt</strong> zu einem aktuellen Thema oder einer gesellschaftlichen Frage vertrittst. Im Unterschied zu einem Bericht oder einer Reportage steht nicht die sachliche Informationsvermittlung im Vordergrund, sondern das <strong>Argumentieren</strong> und <strong>Überzeugen</strong>.</p>
+
+  <div class="pullquote">
+    <p>Der Kommentar ist eine Meinungsäußerung – aber eine <em>begründete, strukturierte und sprachlich überzeugende</em> Meinungsäußerung. Bloße Behauptungen ohne Belege sind kein Kommentar, sondern Stammtischgerede.</p>
+    <cite>Merksatz</cite>
+  </div>
+
+  <h3>Abgrenzung von anderen Textsorten</h3>
+  <p>Im Deutschabitur wirst du verschiedene Textsorten schreiben müssen. Der Kommentar ist eine davon. Diese Abgrenzung ist entscheidend – ein häufiger Fehler ist es, die Textsorten zu verwechseln und z.B. einen Kommentar als Erörterung zu schreiben oder umgekehrt.</p>
+
+  <table class="operator-table" style="margin-bottom:0">
+    <thead>
+      <tr>
+        <th>Textsorte</th>
+        <th>Perspektive</th>
+        <th>Hauptziel</th>
+        <th>Ich-Form?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kommentar</td>
+        <td>Subjektiv, klar positioniert</td>
+        <td>Standpunkt vertreten & überzeugen</td>
+        <td>Ja, möglich & erwünscht</td>
+      </tr>
+      <tr>
+        <td>Erörterung</td>
+        <td>Abwägend, dialektisch</td>
+        <td>Pro & Contra abwägen</td>
+        <td>Sparsam, am Schluss</td>
+      </tr>
+      <tr>
+        <td>Analyse</td>
+        <td>Objektiv, distanziert</td>
+        <td>Text untersuchen & beschreiben</td>
+        <td>Eher nein</td>
+      </tr>
+      <tr>
+        <td>Bericht</td>
+        <td>Neutral, informierend</td>
+        <td>Fakten vermitteln</td>
+        <td>Nein</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Die kommunikative Situation</h3>
+  <p>Wenn du einen Kommentar schreibst, nimmst du die Rolle eines <strong>Journalisten oder einer Journalistin</strong> ein. Denk dir: Du schreibst für eine Zeitung (z.B. Süddeutsche Zeitung, Zeit, FAZ). Deine Leserinnen und Leser sind gebildete Menschen, die informiert sind, aber von dir eine klare Einschätzung erwarten. Das prägt Ton, Sprache und Struktur deines Textes enorm.</p>
+
+  <div class="infobox gold">
+    <div class="infobox-title">★ Der wichtigste Unterschied</div>
+    <p>Im Kommentar vertrittst du <strong>eine These</strong> konsequent von Anfang bis Ende. Du wechselst nicht ständig die Seiten wie in einer Erörterung. Dein Standpunkt steht fest – du begründest ihn mit immer stärkeren Argumenten.</p>
+  </div>
+
+  <h3>Wozu dient der Kommentar?</h3>
+  <p>Der Kommentar hat im Journalismus drei Funktionen, die du beim Schreiben im Hinterkopf behalten solltest:</p>
+  <p><strong>1. Informieren:</strong> Du gibst dem Leser Kontext und Hintergrundinformationen zum Thema. Das zeigt, dass du das Thema durchdrungen hast.</p>
+  <p><strong>2. Orientieren:</strong> Du hilfst dem Leser, sich in einer komplexen Frage zurechtzufinden, indem du eine klare Einschätzung gibst.</p>
+  <p><strong>3. Überzeugen:</strong> Du möchtest den Leser dazu bringen, deinen Standpunkt zu teilen oder zumindest ernsthaft zu überdenken.</p>
+</section>
+
+<!-- ── S2: AUFBAU ── -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Struktur</div>
+      <h2>Aufbau &amp;<br>Struktur</h2>
+    </div>
+  </div>
+
+  <p>Ein guter Kommentar folgt einer klaren Struktur. Diese Struktur ist kein starres Korsett, sondern ein <strong>Gerüst</strong>, das dir hilft, deine Argumente wirkungsvoll zu ordnen. Klicke auf die Blöcke, um Details zu sehen:</p>
+
+  <div class="structure-visual">
+    <div class="struct-block" onclick="toggleStruct(this)">
+      <div class="struct-label">Einleitung</div>
+      <div class="struct-content">
+        <h4>Einleitung <span style="font-size:13px;font-weight:400;color:#888">(ca. 10–15%)</span></h4>
+        <p>Einstieg, Themennennung, eigene These</p>
+      </div>
+    </div>
+    <div class="struct-detail">
+      <ul>
+        <li><strong>Einstieg:</strong> Packender Aufhänger – aktuelles Ereignis, provokante Frage, prägnantes Zitat oder überraschendes Faktum</li>
+        <li><strong>Überleitung zum Thema:</strong> Verbinde den Aufhänger mit dem eigentlichen Thema des Kommentars</li>
+        <li><strong>Eigene These (Kernsatz):</strong> Formuliere in 1–2 Sätzen klar und unmissverständlich deinen Standpunkt – das ist das Herzstück des gesamten Textes</li>
+        <li><strong>Länge:</strong> 3–5 Sätze reichen völlig aus. Kein Ausschweife!</li>
+      </ul>
+    </div>
+
+    <div class="struct-block" onclick="toggleStruct(this)">
+      <div class="struct-label">Hauptteil</div>
+      <div class="struct-content">
+        <h4>Hauptteil <span style="font-size:13px;font-weight:400;color:#888">(ca. 70–75%)</span></h4>
+        <p>2–4 Hauptargumente mit Belegen & Beispielen</p>
+      </div>
+    </div>
+    <div class="struct-detail">
+      <ul>
+        <li><strong>Argument 1 (schwächstes):</strong> Beginne mit einem soliden, aber nicht deinem stärksten Argument. Leite es ein, erkläre es, belege es mit einem Beispiel oder einer Studie.</li>
+        <li><strong>Argument 2 (mittleres):</strong> Steigere die Überzeugungskraft. Nutze jetzt ein anderes Argumentationstyp als zuvor, um Abwechslung zu erzeugen.</li>
+        <li><strong>Argument 3 (stärkstes):</strong> Dein kraftvollstes Argument. Das "Trumpf"-Argument. Wird am längsten und am überzeugendsten ausgeführt.</li>
+        <li><strong>Gegenargument entkräften (optional aber sehr gut):</strong> Führe das stärkste Gegenargument kurz auf und widerlege es. Das zeigt intellektuelle Ehrlichkeit und stärkt deine Position.</li>
+        <li><strong>Absatzstruktur:</strong> Jedes Argument in einem eigenen Absatz. Klar strukturiert: Behauptung → Begründung → Beleg/Beispiel → Schlussfolgerung (das BBES-Prinzip)</li>
+      </ul>
+    </div>
+
+    <div class="struct-block" onclick="toggleStruct(this)">
+      <div class="struct-label">Gegenposi­tion</div>
+      <div class="struct-content">
+        <h4>Gegenposition &amp; Widerlegung <span style="font-size:13px;font-weight:400;color:#888">(optional, aber exzellent)</span></h4>
+        <p>Stärkstes Gegenargument aufgreifen und entkräften</p>
+      </div>
+    </div>
+    <div class="struct-detail">
+      <ul>
+        <li><strong>Warum?</strong> Wer Gegenargumente kennt und widerlegt, zeigt, dass er das Thema wirklich durchdacht hat. Das ist der Unterschied zwischen 12 und 15 Punkten.</li>
+        <li><strong>Wie?</strong> Formuliere das Gegenargument fair und stark (kein "Strohmann"), dann entkräfte es logisch: "Zwar … , jedoch …" oder "Manche einwenden mögen, dass … . Diese Einwand übersieht jedoch …"</li>
+        <li><strong>Position:</strong> Vor dem letzten Hauptargument ODER als eigener Absatz nach dem letzten Argument, direkt vor dem Schluss.</li>
+      </ul>
+    </div>
+
+    <div class="struct-block" onclick="toggleStruct(this)">
+      <div class="struct-label">Schluss</div>
+      <div class="struct-content">
+        <h4>Schluss <span style="font-size:13px;font-weight:400;color:#888">(ca. 10–15%)</span></h4>
+        <p>These bekräftigen, Forderung/Ausblick, starker Abschlusssatz</p>
+      </div>
+    </div>
+    <div class="struct-detail">
+      <ul>
+        <li><strong>These wieder aufgreifen:</strong> Formuliere deinen Standpunkt nochmals – aber in anderen Worten! Kein wörtliches Wiederholen.</li>
+        <li><strong>Forderung oder Ausblick:</strong> Was muss sich ändern? Was könnte passieren, wenn sich nichts ändert? Was wünscht du dir? Das gibt dem Kommentar Handlungsorientierung.</li>
+        <li><strong>Abschlusssatz:</strong> Prägnant, einprägsam, wirkungsvoll. Gerne eine rhetorische Frage, ein Aphorismus oder ein starkes Bild. Der letzte Satz bleibt hängen!</li>
+        <li><strong>NIEMALS:</strong> Neue Argumente im Schluss einführen. Das verwirrt den Leser.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Das BBES-Prinzip für jeden Argumentationsabsatz</h3>
+  <p>Jedes einzelne Argument in deinem Hauptteil sollte dieser Logik folgen. Dieses Prinzip ist simpel, aber unglaublich effektiv:</p>
+
+  <div class="infobox">
+    <div class="infobox-title">Das BBES-Prinzip</div>
+    <p><strong>B – Behauptung:</strong> Was ist dein Argument? (1 klarer Satz)<br>
+    <strong>B – Begründung:</strong> Warum ist das so? Warum gilt das? (2–3 Sätze)<br>
+    <strong>E – Beispiel / Beleg:</strong> Konkrete Studie, Statistik, Ereignis, Analogie (1–3 Sätze)<br>
+    <strong>S – Schlussfolgerung:</strong> Was bedeutet das für deine These? Wie bestätigt das deinen Standpunkt? (1–2 Sätze)</p>
+  </div>
+
+  <div class="infobox green">
+    <div class="infobox-title">✓ Praxis-Tipp: Das Steigerungsprinzip</div>
+    <p>Ordne deine Argumente im Hauptteil nach dem Prinzip der <strong>Klimax</strong> (Steigerung): vom schwächsten zum stärksten. Der Leser verlässt den Text mit deinem überzeugendsten Argument im Kopf. Das ist psychologisch deutlich wirkungsvoller als umgekehrt.</p>
+  </div>
+</section>
+
+<!-- ── S3: EINLEITUNG ── -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Textabschnitt</div>
+      <h2>Die Einleitung</h2>
+    </div>
+  </div>
+
+  <p>Die Einleitung hat eine einzige Aufgabe: Den Leser packen und die eigene These klar setzen. Viele Abiturientinnen und Abiturienten unterschätzen die Einleitung und schreiben etwas Langweiliges wie: <span class="hl-red">"In meinem Kommentar möchte ich meine Meinung zum Thema X darlegen."</span> Das ist ein fataler Fehler.</p>
+
+  <h3>Fünf Typen von Einstiegen</h3>
+
+  <div class="tabs-wrap">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(this,'t1')">Ereignis</button>
+      <button class="tab-btn" onclick="switchTab(this,'t2')">Frage</button>
+      <button class="tab-btn" onclick="switchTab(this,'t3')">Zitat</button>
+      <button class="tab-btn" onclick="switchTab(this,'t4')">Statistik</button>
+      <button class="tab-btn" onclick="switchTab(this,'t5')">These</button>
+    </div>
+    <div class="tab-content-wrap">
+      <div class="tab-pane active" id="t1">
+        <h4>Der Ereignis-Einstieg</h4>
+        <p>Du beginnst mit einem konkreten, aktuellen Ereignis, das direkt zum Thema führt. Der Leser erkennt sofort die Relevanz.</p>
+        <div class="infobox gold">
+          <div class="infobox-title">Beispiel</div>
+          <p><em>"Als im März 2024 ein weiterer Hackerangriff auf die Infrastruktur eines deutschen Krankenhauses gemeldet wurde, stellte sich erneut eine Frage, die die Gesellschaft nicht mehr ignorieren kann: Wie unvorbereitet ist Deutschland wirklich auf die digitalen Bedrohungen des 21. Jahrhunderts?"</em></p>
+        </div>
+        <p><strong>Wann nutzen?</strong> Wenn die Aufgabe sich auf einen aktuellen Text oder ein Ereignis bezieht. Dieser Einstieg wirkt journalistisch und kompetent.</p>
+      </div>
+      <div class="tab-pane" id="t2">
+        <h4>Der Frage-Einstieg</h4>
+        <p>Eine provokante oder nachdenklich stimmende Frage zwingt den Leser, sofort nachzudenken. Die Antwort gibst du in deiner These.</p>
+        <div class="infobox gold">
+          <div class="infobox-title">Beispiel</div>
+          <p><em>"Wann haben wir aufgehört, unsere Kinder als Menschen zu behandeln – und begonnen, sie als Optimierungsprojekte zu betrachten? Diese Frage ist keine Übertreibung, wenn man beobachtet, wie intensives Leistungsdenken bereits im Grundschulalter Einzug gehalten hat."</em></p>
+        </div>
+        <p><strong>Wann nutzen?</strong> Wenn das Thema Potential für eine überraschende oder provokante Wendung hat. Wirkt besonders lebendig und direkt.</p>
+      </div>
+      <div class="tab-pane" id="t3">
+        <h4>Der Zitat-Einstieg</h4>
+        <p>Ein treffendes Zitat einer bekannten Persönlichkeit verleiht deinem Kommentar sofort Autorität und Tiefe.</p>
+        <div class="infobox gold">
+          <div class="infobox-title">Beispiel</div>
+          <p><em>"'Bildung ist nicht das Befüllen von Eimern, sondern das Entzünden von Feuern', soll William Butler Yeats einmal gesagt haben. Man fragt sich, wie er wohl auf ein Bildungssystem reagiert hätte, in dem standardisierte Tests und Lehrpläne jeden Funken Neugier im Keim zu ersticken drohen."</em></p>
+        </div>
+        <p><strong>Wann nutzen?</strong> Wenn du ein passendes Zitat kennst. Aber Vorsicht: Das Zitat muss wirklich zum Thema passen – ein aufgesetztes Zitat wirkt schlimmer als gar keins.</p>
+      </div>
+      <div class="tab-pane" id="t4">
+        <h4>Der Statistik-Einstieg</h4>
+        <p>Eine überraschende Zahl oder Statistik schockiert oder fasziniert den Leser und belegt sofort die Relevanz des Themas.</p>
+        <div class="infobox gold">
+          <div class="infobox-title">Beispiel</div>
+          <p><em>"Sieben Stunden und zweiundzwanzig Minuten – so lange verbringen deutsche Jugendliche laut einer aktuellen JIM-Studie täglich im Internet. Das ist mehr Zeit, als die meisten von ihnen schlafen. Wer angesichts dieser Zahl noch behauptet, Medienkompetenz sei kein Schulfach, hat die Realität jugendlichen Lebens schlicht nicht verstanden."</em></p>
+        </div>
+        <p><strong>Wann nutzen?</strong> Wenn du eine gute, glaubwürdige Zahl parat hast. Besonders effektiv, weil Zahlen schwer zu widerlegen sind und sofort Faktengrundlage signalisieren.</p>
+      </div>
+      <div class="tab-pane" id="t5">
+        <h4>Der provokante These-Einstieg</h4>
+        <p>Du startest mit einer kühnen, provokanten Behauptung, die den Leser herausfordert. Riskant, aber bei guter Ausführung sehr wirkungsvoll.</p>
+        <div class="infobox gold">
+          <div class="infobox-title">Beispiel</div>
+          <p><em>"Deutschland scheitert gerade an seiner eigenen Vernünftigkeit. Während andere Länder mutig investieren, debattieren, digitalisieren und experimentieren, feilt die Bundesrepublik an Komiteebeschlüssen, Sicherheitsbedenken und Sondervermögen. Das Ergebnis ist Stillstand – und der hat seinen Preis."</em></p>
+        </div>
+        <p><strong>Wann nutzen?</strong> Wenn du selbstsicher bist und das Thema eine klare politische oder gesellschaftliche Positionierung erlaubt. Du musst im Hauptteil liefern, was du hier versprichst.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Die These: Das Herzstück der Einleitung</h3>
+  <p>Am Ende der Einleitung muss deine These stehen. Eine gute These ist:</p>
+  <ul style="padding-left:24px; margin-bottom:18px; max-width:780px;">
+    <li style="margin-bottom:8px"><strong>Klar und eindeutig:</strong> Kein Schwanken, kein "sowohl als auch". Du beziehst Position.</li>
+    <li style="margin-bottom:8px"><strong>Debattierbar:</strong> Eine gute These ist nicht trivial. "Mord ist schlecht" ist keine These. "Soziale Medien sind für Jugendliche schädlicher als hilfreich" ist eine These.</li>
+    <li style="margin-bottom:8px"><strong>Begründbar:</strong> Deine These muss so formuliert sein, dass du sie mit Argumenten verteidigen kannst.</li>
+    <li style="margin-bottom:8px"><strong>Prägnant:</strong> Formuliere sie in 1–2 Sätzen. Klar, direkt, unvergesslich.</li>
+  </ul>
+
+  <div class="fehler-grid">
+    <div class="fehler-item">
+      <div class="fehler-bad">Ich denke, dass soziale Medien vielleicht viele Vor- und Nachteile haben könnten, weshalb man darüber nachdenken sollte.</div>
+      <div class="fehler-good">Soziale Medien sind für die psychische Gesundheit Jugendlicher eine ernstzunehmende Gefahr, der die Gesellschaft mit konkreten Regulierungsmaßnahmen begegnen muss.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── S4: HAUPTTEIL ── -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Textabschnitt</div>
+      <h2>Der Hauptteil</h2>
+    </div>
+  </div>
+
+  <p>Der Hauptteil ist das Herzstück deines Kommentars und macht etwa 70–75% des Textes aus. Hier entscheidet sich, ob du 10 oder 15 Punkte bekommst. Die Qualität deiner Argumente, ihre Strukturierung und deine sprachliche Ausführung sind entscheidend.</p>
+
+  <h3>Der Argumentationsabsatz im Detail</h3>
+  <p>Jedes Argument bekommt seinen eigenen Absatz. Ein Absatz ohne klare Behauptung ist kein Argument. Ein Argument ohne Beleg ist eine bloße Behauptung. Verwende konsequent das BBES-Prinzip aus Abschnitt 2.</p>
+
+  <div class="infobox">
+    <div class="infobox-title">Vollständiges Argumentbeispiel</div>
+    <p><strong>[Behauptung]</strong> Soziale Medien fördern systematisch Neid und Selbstoptimierungsdruck unter Jugendlichen.<br><br>
+    <strong>[Begründung]</strong> Die Algorithmen der Plattformen sind darauf ausgelegt, emotionale Reaktionen zu maximieren – und Vergleiche mit anderen triggern besonders starke Reaktionen. Jugendliche sehen täglich Hunderte von sorgfältig inszenierten, gefilterten Idealbildern und messen sich unweigerlich daran.<br><br>
+    <strong>[Beleg]</strong> Eine interne Facebook-Studie, die 2021 durch Frances Haugen öffentlich wurde, belegte, dass Instagram bei einem von drei Mädchen das Körperbild aktiv verschlechtert. Instagram wusste das – und tat nichts.<br><br>
+    <strong>[Schlussfolgerung]</strong> Wer also behauptet, soziale Medien seien ein neutrales Werkzeug, ignoriert die Daten. Die Plattformen sind nicht neutral – sie sind auf maximale Bindung optimiert, nicht auf das Wohlbefinden ihrer Nutzerinnen und Nutzer.</p>
+  </div>
+
+  <h3>Das Gegenargument – der Schlüssel zu 15 Punkten</h3>
+  <p>Das Einbeziehen und Entkräften eines Gegenarguments ist das Merkmal eines wirklich guten Kommentars. Es zeigt, dass du die Komplexität eines Themas erkennst, die Gegenseite ernst nimmst und dennoch überzeugend bei deiner Position bleibst.</p>
+
+  <div class="infobox green">
+    <div class="infobox-title">✓ Muster für eine gelungene Gegenargumentation</div>
+    <p>
+    <strong>Schritt 1 – Gegenargument einführen:</strong> "Gewiss lässt sich einwenden, dass …" / "Kritiker mögen argumentieren, dass …" / "Man könnte dem entgegenhalten …"<br><br>
+    <strong>Schritt 2 – Gegenargument fair darstellen:</strong> Stelle das Gegenargument stark dar. Kein "Strohmann" – das merken Korrektoren sofort.<br><br>
+    <strong>Schritt 3 – Gegenargument entkräften:</strong> "Dieser Einwand übersieht jedoch …" / "Gleichwohl gilt …" / "Diese Perspektive ist zwar verständlich, greift jedoch zu kurz …"<br><br>
+    <strong>Schritt 4 – Eigene Position stärken:</strong> Zeige, warum dein Argument trotzdem oder gerade deswegen gilt.
+    </p>
+  </div>
+
+  <h3>Absatzübergänge im Hauptteil</h3>
+  <p>Der Wechsel von einem Argument zum nächsten muss logisch und sprachlich fließend sein. Harte Übergänge wie "Außerdem…" nach jedem Absatz wirken mechanisch. Nutze stattdessen inhaltliche Verbindungen:</p>
+  <ul style="padding-left:24px; margin-bottom:18px; max-width:780px;">
+    <li style="margin-bottom:8px"><em>"Noch schwerwiegender als X ist jedoch Y …"</em> → Steigerung</li>
+    <li style="margin-bottom:8px"><em>"Auf wirtschaftlicher Ebene setzt sich dieser Befund fort: …"</em> → Dimensionswechsel</li>
+    <li style="margin-bottom:8px"><em>"Was auf individueller Ebene gilt, trifft auf gesellschaftlicher Ebene in verstärktem Maße zu: …"</em> → Skalierung</li>
+    <li style="margin-bottom:8px"><em>"Ein anderer, aber ebenso relevanter Aspekt ist …"</em> → Perspektivwechsel</li>
+  </ul>
+</section>
+
+<!-- ── S5: SCHLUSS ── -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Textabschnitt</div>
+      <h2>Der Schluss</h2>
+    </div>
+  </div>
+
+  <p>Der Schluss ist deine letzte Chance, beim Leser (und bei der Korrektorin) Eindruck zu hinterlassen. Ein schlechter Schluss ruiniert einen guten Hauptteil. Ein exzellenter Schluss hebt den ganzen Text auf ein neues Niveau.</p>
+
+  <h3>Was der Schluss leisten muss</h3>
+  <ul style="padding-left:24px; margin-bottom:18px; max-width:780px;">
+    <li style="margin-bottom:8px"><strong>These bekräftigen</strong> – aber in neuen Worten! Niemals wörtlich wiederholen.</li>
+    <li style="margin-bottom:8px"><strong>Keine neuen Argumente</strong> – nur Zusammenfassung und Zuspitzung.</li>
+    <li style="margin-bottom:8px"><strong>Forderung, Appell oder Ausblick</strong> – Was soll konkret geschehen? Was steht auf dem Spiel?</li>
+    <li style="margin-bottom:8px"><strong>Starker Abschlusssatz</strong> – Einprägsam, pointiert, unvergesslich.</li>
+  </ul>
+
+  <h3>Vier Schluss-Strategien</h3>
+
+  <div class="arg-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px,1fr))">
+    <div class="arg-card type-fakt">
+      <div class="arg-card-tag">Strategie A</div>
+      <h4>Der Appell</h4>
+      <p>Du richtest dich direkt an eine Gruppe (Politiker, Gesellschaft, Leser) und forderst konkretes Handeln.</p>
+      <div class="example"><em>"Es ist an der Zeit, dass Politik und Gesellschaft aufhören, digitale Risiken schönzureden – und anfangen, sie ernst zu nehmen."</em></div>
+    </div>
+    <div class="arg-card type-norm">
+      <div class="arg-card-tag">Strategie B</div>
+      <h4>Der Ausblick</h4>
+      <p>Du beschreibst, was passiert, wenn sich nichts ändert (Warnung) oder was möglich wäre (Hoffnung).</p>
+      <div class="example"><em>"Wenn wir jetzt nicht handeln, werden wir in zehn Jahren eine Generation erleben, die das Denken delegiert hat – an Algorithmen, die kein Interesse an ihrer Mündigkeit haben."</em></div>
+    </div>
+    <div class="arg-card type-auth">
+      <div class="arg-card-tag">Strategie C</div>
+      <h4>Die Zuspitzung</h4>
+      <p>Du formulierst deine These in einer besonders prägnanten, aphoristischen Form neu.</p>
+      <div class="example"><em>"Wer Medienkompetenz aus dem Lehrplan streicht, erzieht keine freien Menschen – er erzieht Konsumenten."</em></div>
+    </div>
+    <div class="arg-card type-ind">
+      <div class="arg-card-tag">Strategie D</div>
+      <h4>Der Kreis-Schluss</h4>
+      <p>Du greifst das Bild, die Frage oder das Zitat aus der Einleitung wieder auf und gibst ihm jetzt eine neue Bedeutung.</p>
+      <div class="example"><em>"Erinnern wir uns an Yeats: Feuer entzünden – das kann keine App. Das können nur Menschen, die selbst brennen."</em></div>
+    </div>
+  </div>
+
+  <div class="infobox red">
+    <div class="infobox-title">✗ Diese Schlussfehler unbedingt vermeiden</div>
+    <p>
+    • <strong>Neue Argumente einführen:</strong> Verwirrend, strukturlos.<br>
+    • <strong>Die Einleitung wörtlich wiederholen:</strong> Zeigt mangelnde Kreativität.<br>
+    • <strong>Plötzlich den Standpunkt wechseln:</strong> Absolut tödlich. Kein "Aber am Ende muss man auch sagen, dass…"<br>
+    • <strong>Abschwächen:</strong> "Letztendlich hat das Thema viele Seiten und es ist schwer zu sagen, wer Recht hat." → Das ist das genaue Gegenteil eines Kommentars.<br>
+    • <strong>Allgemeine Plattitüden:</strong> "Die Zukunft wird zeigen, was richtig war." → Nichtssagend.
+    </p>
+  </div>
+</section>
+
+<!-- ── S6: ARGUMENTATIONSTYPEN ── -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Argumentation</div>
+      <h2>Argumentationstypen</h2>
+    </div>
+  </div>
+
+  <p>Nicht alle Argumente sind gleich gebaut. Ein exzellenter Kommentar <strong>mischt verschiedene Argumentationstypen</strong>, um Monotonie zu vermeiden und unterschiedliche Leser anzusprechen. Wer nur eine Art von Argument verwendet, wirkt eindimensional.</p>
+
+  <div class="arg-grid">
+    <div class="arg-card type-fakt">
+      <div class="arg-card-tag">Typ 1</div>
+      <h4>Faktenargument</h4>
+      <p>Stützt sich auf überprüfbare Fakten, Statistiken, wissenschaftliche Studien oder historische Ereignisse.</p>
+      <div class="example"><em>"Laut WHO sterben jährlich 8,7 Millionen Menschen durch Luftverschmutzung – das sind mehr als durch Krieg und Gewalt zusammen."</em></div>
+    </div>
+    <div class="arg-card type-norm">
+      <div class="arg-card-tag">Typ 2</div>
+      <h4>Normatives Argument</h4>
+      <p>Beruft sich auf moralische Prinzipien, ethische Werte, gesellschaftliche Normen oder rechtliche Grundsätze.</p>
+      <div class="example"><em>"Eine Gesellschaft, die Kinder in Armut aufwachsen lässt, verletzt ihren eigenen Anspruch auf Chancengleichheit fundamental."</em></div>
+    </div>
+    <div class="arg-card type-auth">
+      <div class="arg-card-tag">Typ 3</div>
+      <h4>Autoritätsargument</h4>
+      <p>Bezieht sich auf Expertenmeinungen, wissenschaftlichen Konsens oder anerkannte Autoritäten.</p>
+      <div class="example"><em>"Der Bildungsforscher John Hattie hat in seiner Metaanalyse über 800 Studien ausgewertet und belegt, dass Feedback der wirksamste Faktor für Lernerfolg ist."</em></div>
+    </div>
+    <div class="arg-card type-ind">
+      <div class="arg-card-tag">Typ 4</div>
+      <h4>Indirektes Argument (Analogie)</h4>
+      <p>Vergleich mit einer anderen, bekannten Situation, aus der man Rückschlüsse zieht.</p>
+      <div class="example"><em>"Wer Kinder ohne Schwimmunterricht ins Wasser wirft und hofft, sie würden schwimmen, gilt als rücksichtslos. Warum gilt dieselbe Logik nicht für den Umgang mit sozialen Medien?"</em></div>
+    </div>
+    <div class="arg-card type-anal">
+      <div class="arg-card-tag">Typ 5</div>
+      <h4>Ursache-Wirkungs-Argument</h4>
+      <p>Zeigt eine kausale Kette: Wenn X, dann Y. Besonders überzeugend bei gesellschaftlichen Entwicklungen.</p>
+      <div class="example"><em>"Wenn Schulen keine Medienkompetenz vermitteln, produzieren sie Erwachsene, die Desinformation nicht erkennen – das gefährdet die Demokratie selbst."</em></div>
+    </div>
+    <div class="arg-card type-prog">
+      <div class="arg-card-tag">Typ 6</div>
+      <h4>Prognostisches Argument</h4>
+      <p>Blickt in die Zukunft und beschreibt wahrscheinliche Konsequenzen des Handelns oder Nichthandelns.</p>
+      <div class="example"><em>"Wer heute auf erneuerbare Energien verzichtet, wird morgen von den fossilen Preisspiralen getrieben – wirtschaftlich, politisch, sozial."</em></div>
+    </div>
+  </div>
+
+  <div class="infobox gold">
+    <div class="infobox-title">★ Pro-Tipp für 15 Punkte</div>
+    <p>Nutze in deinem Kommentar <strong>mindestens drei verschiedene Argumentationstypen</strong>. Ein typisches Erfolgsrezept: Beginne mit einem Faktenargument (sachliche Grundlage), stärke es mit einem normativen Argument (ethische Dimension) und schließe mit einem prognostischen oder Analogie-Argument (emotionale Wirkung, Zukunft).</p>
+  </div>
+</section>
+
+<!-- ── S7: STRATEGIEN ── -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Argumentation</div>
+      <h2>Argumentations-<br>strategien</h2>
+    </div>
+  </div>
+
+  <p>Über die bloßen Argumenttypen hinaus gibt es <strong>strategische Entscheidungen</strong>, die bestimmen, wie überzeugend dein Kommentar als Ganzes wirkt. Diese Strategien betreffen die Anordnung und das Zusammenspiel der Argumente.</p>
+
+  <h3>Strategie 1: Die Klimax (Steigerung)</h3>
+  <p>Ordne deine Argumente vom schwächsten zum stärksten. Der emotionale und logische Höhepunkt soll am Ende des Hauptteils liegen, kurz bevor du den Schluss einleitest. So verlässt der Leser den Text mit deinem stärksten Argument im Kopf.</p>
+
+  <h3>Strategie 2: Das Konzessionsprinzip</h3>
+  <p>Räume dem Gegner bewusst ein, dass er in einem Teilaspekt Recht hat, um dann zu zeigen, warum das Gesamtbild trotzdem deinen Standpunkt stützt. Diese Strategie wirkt sehr intellektuell und selbstsicher.</p>
+  <div class="infobox">
+    <div class="infobox-title">Beispiel</div>
+    <p><em>"Es stimmt, dass ein Verbot sozialer Medien für Kinder praktisch kaum durchsetzbar wäre – niemand kann den digitalen Raum vollständig kontrollieren. Umso wichtiger ist es aber, innerhalb dieses unkontrollierbaren Raums Schutzräume zu schaffen und kritisches Denken zu stärken."</em></p>
+  </div>
+
+  <h3>Strategie 3: Die Dreier-Argumentation</h3>
+  <p>Drei Argumente sind die goldene Zahl eines Kommentars. Weniger wirkt dünn, mehr wirkt überladen. Drei Argumente erlauben dir, das Thema aus drei verschiedenen Perspektiven zu beleuchten (z.B. individuell, gesellschaftlich, politisch) – das zeigt Themenbeherrschung.</p>
+
+  <h3>Strategie 4: Das Argumentieren in Dimensionen</h3>
+  <p>Beleuchte dein Thema aus verschiedenen <strong>Dimensionen</strong>. Das macht deinen Kommentar breiter und überzeugender:</p>
+  <ul style="padding-left:24px; margin-bottom:18px; max-width:780px;">
+    <li style="margin-bottom:8px"><strong>Individuell:</strong> Was bedeutet das für den einzelnen Menschen?</li>
+    <li style="margin-bottom:8px"><strong>Gesellschaftlich:</strong> Was bedeutet das für den gesellschaftlichen Zusammenhalt?</li>
+    <li style="margin-bottom:8px"><strong>Politisch/rechtlich:</strong> Welche politischen Konsequenzen oder Forderungen ergeben sich?</li>
+    <li style="margin-bottom:8px"><strong>Wirtschaftlich:</strong> Welche wirtschaftlichen Folgen hat das?</li>
+    <li style="margin-bottom:8px"><strong>Historisch:</strong> Was sagt die Geschichte dazu?</li>
+    <li style="margin-bottom:8px"><strong>International:</strong> Wie machen es andere Länder?</li>
+  </ul>
+
+  <div class="infobox green">
+    <div class="infobox-title">✓ Empfehlung</div>
+    <p>Wähle für einen Abiturkommentar <strong>zwei bis drei dieser Dimensionen</strong> und behandle jede in einem eigenen Absatz. So entsteht automatisch eine stimmige Struktur.</p>
+  </div>
+</section>
+
+<!-- ── S8: SPRACHLICHE MITTEL ── -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Stil</div>
+      <h2>Sprachliche<br>Mittel</h2>
+    </div>
+  </div>
+
+  <p>Die Sprache des Kommentars ist kein Schmuck – sie ist <strong>Argumentation mit anderen Mitteln</strong>. Gut eingesetzte rhetorische Mittel machen abstrakte Argumente greifbar, emotionalisieren den Leser und verleihen dem Text Persönlichkeit. Aber: Qualität vor Quantität. Drei gezielte rhetorische Mittel sind besser als zwanzig wahllos eingestreute.</p>
+
+  <h3>Rhetorische Mittel für den Kommentar</h3>
+
+  <table class="operator-table">
+    <thead>
+      <tr>
+        <th>Mittel</th>
+        <th>Definition</th>
+        <th>Beispiel</th>
+        <th>Wirkung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Rhetorische Frage</td>
+        <td>Frage, die keine Antwort erwartet, weil die Antwort offensichtlich ist</td>
+        <td><em>"Ist es wirklich utopisch, von unseren Politikern Weitsicht zu verlangen?"</em></td>
+        <td>Bezieht Leser ein, regt zum Nachdenken an</td>
+      </tr>
+      <tr>
+        <td>Antithese</td>
+        <td>Zwei entgegengesetzte Gedanken werden direkt nebeneinandergestellt</td>
+        <td><em>"Wir sind vernetzt, aber einsamer denn je."</em></td>
+        <td>Verdeutlicht Widersprüche, prägnant und einprägsam</td>
+      </tr>
+      <tr>
+        <td>Metapher</td>
+        <td>Bildlicher Ausdruck, der eine Ähnlichkeit zwischen zwei Dingen ausdrückt</td>
+        <td><em>"Der Algorithmus ist kein neutrales Werkzeug – er ist ein Spiegel, der Hass vergrößert."</em></td>
+        <td>Macht Abstraktes greifbar, bildhaft, eindrücklich</td>
+      </tr>
+      <tr>
+        <td>Klimax</td>
+        <td>Steigerung von Begriffen oder Phrasen</td>
+        <td><em>"Es geht um Würde, um Gerechtigkeit, um die Zukunft unserer Demokratie."</em></td>
+        <td>Steigert Dramatik und emotionale Wirkung</td>
+      </tr>
+      <tr>
+        <td>Parallelismus</td>
+        <td>Gleichartige grammatische Struktur mehrerer Sätze oder Satzteile</td>
+        <td><em>"Wer schweigt, stimmt zu. Wer wegschaut, ermöglicht. Wer nichts tut, trägt Mitverantwortung."</em></td>
+        <td>Rhythmus, Eindringlichkeit, leicht zu erinnern</td>
+      </tr>
+      <tr>
+        <td>Ironie</td>
+        <td>Das Gegenteil des Gemeinten wird ausgedrückt</td>
+        <td><em>"Sicher: Noch eine Kommission einzuberufen ist genau das, was das Problem lösen wird."</em></td>
+        <td>Humor, Schärfe, entlarvend – aber vorsichtig einsetzen!</td>
+      </tr>
+      <tr>
+        <td>Anapher</td>
+        <td>Wiederholung eines Wortes oder einer Phrase am Satzbeginn</td>
+        <td><em>"Kein Land kann es sich leisten, wegzuschauen. Kein Bürger kann es sich leisten. Keine Generation kann es sich leisten."</em></td>
+        <td>Eindringlich, rhythmisch, pathetisch</td>
+      </tr>
+      <tr>
+        <td>Personifikation</td>
+        <td>Unbelebten Dingen werden menschliche Eigenschaften zugeschrieben</td>
+        <td><em>"Die Demokratie kämpft – und sie braucht unsere Hilfe."</em></td>
+        <td>Emotional, bildhaft, unmittelbar</td>
+      </tr>
+      <tr>
+        <td>Litotes</td>
+        <td>Untertreibung durch doppelte Verneinung oder absichtliche Verharmlosung</td>
+        <td><em>"Es ist nicht gerade mutig, auf Kosten zukünftiger Generationen zu sparen."</em></td>
+        <td>Subtile Ironie, elegant, wirkungsvoll</td>
+      </tr>
+      <tr>
+        <td>Hyperbel</td>
+        <td>Bewusste Übertreibung</td>
+        <td><em>"Wir ertrinken im Datenmüll unserer eigenen Produktion."</em></td>
+        <td>Emotionalisiert, verdeutlicht Ausmaß</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Der richtige Kommentar-Ton</h3>
+  <p>Der Ton eines guten Kommentars ist <strong>sachlich-engagiert</strong>: informiert wie ein Experte, persönlich wie ein denkender Mensch, leidenschaftlich wie jemand, dem das Thema wirklich wichtig ist. Folgende Tonelemente sind typisch:</p>
+  <ul style="padding-left:24px; margin-bottom:18px; max-width:780px;">
+    <li style="margin-bottom:8px"><strong>Direkte Leseransprache:</strong> "Wir alle kennen das Gefühl …" oder "Man muss kein Experte sein, um zu erkennen …"</li>
+    <li style="margin-bottom:8px"><strong>Kritische Schärfe:</strong> Klare Aussagen, keine Weichspüler-Formulierungen</li>
+    <li style="margin-bottom:8px"><strong>Intelligente Ironie:</strong> Gelegentlich und gezielt, nie zynisch oder verletzend</li>
+    <li style="margin-bottom:8px"><strong>Wir-Perspektive:</strong> Signalisiert gesellschaftliche Verantwortung</li>
+  </ul>
+
+  <div class="infobox red">
+    <div class="infobox-title">✗ Sprachliche No-Gos im Kommentar</div>
+    <p>
+    • <strong>Umgangssprache / Jugendsprache:</strong> "mega krass", "das ist voll ok" – nicht im Abiturkommentar<br>
+    • <strong>Füllwörter:</strong> "irgendwie", "eigentlich", "halt", "mal so gesagt"<br>
+    • <strong>Allgemeinplätze:</strong> "Seit Menschengedenken", "Es ist eine Tatsache, dass"<br>
+    • <strong>Passivkonstruktionen in Häufung:</strong> Machen den Text leblos und diffus<br>
+    • <strong>Zu lange Schachtelsätze:</strong> Jeder Satz sollte maximal zwei Nebensätze haben
+    </p>
+  </div>
+</section>
+
+<!-- ── S9: FORMULIERUNGSHILFEN ── -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Sprache</div>
+      <h2>Formulierungs-<br>hilfen</h2>
+    </div>
+  </div>
+
+  <p>Diese Formulierungsbausteine sind keine Krücken, sondern <strong>Profiwerkzeuge</strong>. Kein erfahrener Journalist erfindet das Rad bei jedem Artikel neu. Klicke auf eine Formulierung, um sie zu kopieren.</p>
+
+  <div class="phrase-grid">
+    <div class="phrase-category">
+      <div class="phrase-cat-header">These aufstellen / Position beziehen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Es steht außer Frage, dass …</li>
+        <li onclick="copyPhrase(this)">Ich bin überzeugt, dass …</li>
+        <li onclick="copyPhrase(this)">Man kommt nicht umhin festzustellen, dass …</li>
+        <li onclick="copyPhrase(this)">Entgegen verbreiteter Ansicht gilt: …</li>
+        <li onclick="copyPhrase(this)">Die Fakten sprechen eine eindeutige Sprache: …</li>
+        <li onclick="copyPhrase(this)">Mit Blick auf die vorliegenden Erkenntnisse bleibt festzuhalten: …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Argumente einführen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Ein erstes, grundlegendes Argument ist …</li>
+        <li onclick="copyPhrase(this)">Besonders ins Gewicht fällt …</li>
+        <li onclick="copyPhrase(this)">Hinzu kommt, dass …</li>
+        <li onclick="copyPhrase(this)">Noch schwerwiegender erscheint …</li>
+        <li onclick="copyPhrase(this)">An dieser Stelle sei auch darauf hingewiesen, dass …</li>
+        <li onclick="copyPhrase(this)">Das entscheidende Argument aber ist …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Belege und Beispiele einführen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Dies belegt eindrücklich …</li>
+        <li onclick="copyPhrase(this)">Exemplarisch dafür steht …</li>
+        <li onclick="copyPhrase(this)">Ein Blick auf … verdeutlicht …</li>
+        <li onclick="copyPhrase(this)">Nicht zufällig zeigt … dass …</li>
+        <li onclick="copyPhrase(this)">Laut [Studie/Quelle] …</li>
+        <li onclick="copyPhrase(this)">Das Beispiel von … macht deutlich …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Gegenargument einführen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Gewiss lässt sich einwenden, dass …</li>
+        <li onclick="copyPhrase(this)">Kritiker mögen argumentieren, dass …</li>
+        <li onclick="copyPhrase(this)">Man könnte dem entgegenhalten, dass …</li>
+        <li onclick="copyPhrase(this)">Zwar stimmt es, dass … – gleichwohl …</li>
+        <li onclick="copyPhrase(this)">Diese Perspektive ist verständlich, greift jedoch zu kurz …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Gegenargument entkräften</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Dieser Einwand übersieht jedoch, dass …</li>
+        <li onclick="copyPhrase(this)">Gleichwohl gilt …</li>
+        <li onclick="copyPhrase(this)">Trotzdem – oder gerade deshalb – …</li>
+        <li onclick="copyPhrase(this)">So berechtigt diese Sorge ist, so wenig löst sie das eigentliche Problem: …</li>
+        <li onclick="copyPhrase(this)">Wer so argumentiert, vernachlässigt jedoch …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Forderungen / Appelle</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Es ist an der Zeit, dass …</li>
+        <li onclick="copyPhrase(this)">Wir können es uns nicht leisten, …</li>
+        <li onclick="copyPhrase(this)">Die Gesellschaft muss …</li>
+        <li onclick="copyPhrase(this)">Was Not tut, ist …</li>
+        <li onclick="copyPhrase(this)">Es wäre ein fataler Fehler, …</li>
+        <li onclick="copyPhrase(this)">Politik und Gesellschaft sind aufgefordert, …</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Schluss-Formulierungen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Am Ende bleibt festzuhalten: …</li>
+        <li onclick="copyPhrase(this)">Das Fazit ist eindeutig: …</li>
+        <li onclick="copyPhrase(this)">Wer … ernst nimmt, muss …</li>
+        <li onclick="copyPhrase(this)">Die Weichen müssen jetzt gestellt werden – nicht morgen.</li>
+        <li onclick="copyPhrase(this)">Die Frage ist nicht ob, sondern wann.</li>
+      </ul>
+    </div>
+    <div class="phrase-category">
+      <div class="phrase-cat-header">Übergänge & Verknüpfungen</div>
+      <ul class="phrase-list">
+        <li onclick="copyPhrase(this)">Auf einer weiteren Ebene …</li>
+        <li onclick="copyPhrase(this)">Doch damit nicht genug: …</li>
+        <li onclick="copyPhrase(this)">Was auf individueller Ebene gilt, trifft auf gesellschaftlicher Ebene in verstärktem Maß zu: …</li>
+        <li onclick="copyPhrase(this)">Betrachtet man darüber hinaus …</li>
+        <li onclick="copyPhrase(this)">Neben diesem Aspekt verdient auch … Beachtung: …</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#777;margin-top:4px;font-family:var(--mono);">→ Klicke auf eine Formulierung, um sie in die Zwischenablage zu kopieren.</p>
+  <div id="copy-toast" style="display:none;position:fixed;bottom:80px;right:28px;background:var(--ink);color:var(--gold);padding:10px 18px;font-family:var(--mono);font-size:12px;border:1px solid var(--gold);z-index:300;border-radius:3px;">✓ Kopiert!</div>
+</section>
+
+<!-- ── S10: ÜBERGÄNGE ── -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Kohäsion</div>
+      <h2>Übergänge &amp;<br>Textkohäsion</h2>
+    </div>
+  </div>
+
+  <p>Ein häufiger Fehler im Abiturkommentar: Die Argumente sind gut, aber der Text wirkt wie eine Ansammlung einzelner Punkte, nicht wie ein fließendes Ganzes. Was fehlt, ist <strong>Kohäsion</strong> – das sprachliche Bindegewebe, das den Text zusammenhält.</p>
+
+  <h3>Kohäsionsmittel im Überblick</h3>
+
+  <table class="operator-table">
+    <thead>
+      <tr>
+        <th>Mittel</th>
+        <th>Funktion</th>
+        <th>Beispiel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pronomen</td>
+        <td>Vermeidet Wiederholungen; stellt Rückbezug her</td>
+        <td><em>"Das Bildungssystem versagt. Es hat versagt, weil …"</em></td>
+      </tr>
+      <tr>
+        <td>Synonym-Kette</td>
+        <td>Variiert Vokabular und hält Thema präsent</td>
+        <td><em>"Jugendliche / junge Menschen / Heranwachsende / die nächste Generation"</em></td>
+      </tr>
+      <tr>
+        <td>Oberbegriff</td>
+        <td>Fasst vorher genannte Details zusammen</td>
+        <td><em>"Armut, Diskriminierung, Bildungsversagen – all diese Missstände …"</em></td>
+      </tr>
+      <tr>
+        <td>Konnektoren (additiv)</td>
+        <td>Argumente hinzufügen</td>
+        <td>zudem, darüber hinaus, überdies, ferner, nicht zuletzt</td>
+      </tr>
+      <tr>
+        <td>Konnektoren (adversativ)</td>
+        <td>Einschränken, widersprechen</td>
+        <td>jedoch, allerdings, dennoch, gleichwohl, indes</td>
+      </tr>
+      <tr>
+        <td>Konnektoren (kausal)</td>
+        <td>Ursache-Wirkung ausdrücken</td>
+        <td>deshalb, daher, folglich, infolgedessen, mithin</td>
+      </tr>
+      <tr>
+        <td>Konnektoren (konzessiv)</td>
+        <td>Zugestehen + Gegensatz</td>
+        <td>zwar … aber, obwohl, wenngleich, wenn auch</td>
+      </tr>
+      <tr>
+        <td>Anaphorischer Rückbezug</td>
+        <td>Bezieht sich explizit auf vorheriges Argument</td>
+        <td><em>"Dieses erste Argument gewinnt noch an Gewicht, wenn man bedenkt, dass …"</em></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Absatzstruktur für Kohäsion</h3>
+  <p>Jeder Absatz sollte mit einem <strong>Themensatz</strong> beginnen, der das Hauptthema des Absatzes nennt. Der letzte Satz des Absatzes sollte entweder zurück zur These zeigen oder eine Brücke zum nächsten Absatz bauen. So entsteht automatisch ein kohärenter Textfluss.</p>
+
+  <div class="infobox">
+    <div class="infobox-title">Absatzstruktur-Checkliste</div>
+    <p>
+    ✓ Erster Satz: Behauptung (Themensatz des Absatzes)<br>
+    ✓ Mittlere Sätze: Begründung + Beleg<br>
+    ✓ Letzter Satz: Schlussfolgerung + Überleitung zum nächsten Absatz<br>
+    ✓ Keine zwei aufeinanderfolgenden Sätze mit demselben Satzbeginn<br>
+    ✓ Kein Absatz kürzer als 3–4 Sätze; keiner länger als 8–10 Sätze
+    </p>
+  </div>
+</section>
+
+<!-- ── S11: BEISPIEL ── -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Vollbeispiel</div>
+      <h2>Annotierter<br>Musterkommentar</h2>
+    </div>
+  </div>
+
+  <p>Hier siehst du einen vollständigen Musterkommentar zum Thema <strong>"Sollte das Smartphone-Verbot an Schulen bundesweit eingeführt werden?"</strong>. Die unterstrichenen, <span class="hl">markierten</span> Stellen sind annotiert – fahre mit der Maus darüber, um die Erläuterung zu sehen.</p>
+
+  <div class="example-text">
+    <div class="ex-label">Musterkommentar · Abiturniveau</div>
+    <div class="ex-title">Ausschalten, bitte!</div>
+
+    <p><span class="annotation">In deutschen Klassenzimmern summt, vibriert und blinkt es.<span class="annotation-tip">Einstieg: Lebendiges Bild</span></span> Nicht der Unterricht erregt Aufmerksamkeit – das Smartphone tut es. <span class="annotation">Während Lehrende erklären, tippen Schülerinnen und Schüler; während Mitschüler antworten, scrollen andere weiter.<span class="annotation-tip">Antithese: Kontrast zwischen Lernen und Ablenken</span></span> <span class="annotation">Es ist an der Zeit, dieser stillen Sabotage des Lernens ein Ende zu setzen: Das Smartphone gehört aus dem deutschen Klassenzimmer verbannt.<span class="annotation-tip">These: klar, eindeutig, debattierbar</span></span></p>
+
+    <p><span class="annotation">Das gewichtigste Argument für ein Smartphone-Verbot ist wissenschaftlicher Natur.<span class="annotation-tip">Behauptung: Themensatz des Absatzes</span></span> Zahlreiche Studien belegen, dass die bloße Anwesenheit eines Smartphones – selbst wenn es verdeckt auf dem Tisch liegt – die kognitive Kapazität eines Menschen messbar reduziert. <span class="annotation">Eine Untersuchung der University of Texas at Austin (2017) zeigte, dass Probanden, deren Smartphones sichtbar lagen, signifikant schlechtere Leistungen bei Konzentrationsaufgaben erzielten als jene, deren Smartphones außer Sichtweite waren.<span class="annotation-tip">Beleg: konkrete Studie mit Jahr und Universität</span></span> Was für Erwachsene im Labor gilt, gilt im Klassenzimmer für Kinder und Jugendliche in verstärktem Maße: Ihr Frontalhirn – jener Teil, der für Impulskontrolle zuständig ist – ist noch nicht vollständig entwickelt. <span class="annotation">Das Smartphone im Unterricht ist daher nicht nur eine Ablenkung – es ist eine kognitive Bremse, die ein faires Lernen von vornherein verhindert.<span class="annotation-tip">Schlussfolgerung + Metapher "kognitive Bremse"</span></span></p>
+
+    <p><span class="annotation">Doch die Folgen reichen tiefer als sinkende Testergebnisse.<span class="annotation-tip">Übergang: Steigerung auf neue Dimension</span></span> Soziale Medien, die über das Smartphone erreichbar sind, tragen erheblich zur Mobbing-Kultur unter Jugendlichen bei. Beleidigungen, Ausgrenzung und die allgegenwärtige Vergleichskultur setzen sich im Schulalltag fort – und das in Echtzeit. <span class="annotation">Eine ungestörte, soziale Lernumgebung wird damit zur Utopie, solange das Gerät griffbereit in der Hosentasche steckt.<span class="annotation-tip">Schlussfolgerung + "Utopie" als bewusstes Kontrastwort</span></span></p>
+
+    <p><span class="annotation">Gewiss wird eingewandt, ein Verbot löse keine gesellschaftlichen Probleme und mache Kinder nicht medienkompetenter.<span class="annotation-tip">Gegenargument: fair und stark formuliert</span></span> Dieser Einwand ist berechtigt – aber er trifft das Ziel nicht. <span class="annotation">Ein Verbot während der Unterrichtszeit schließt Medienkompetenzunterricht nicht aus, sondern schafft erst die Voraussetzungen dafür: konzentriertes Lernen, soziale Interaktion und die Erfahrung, dass Aufmerksamkeit kein knappes Gut sein muss.<span class="annotation-tip">Gegenargument entkräftet: Zwar-aber-Struktur</span></span></p>
+
+    <p><span class="annotation">Ein Blick ins Ausland zeigt: Es geht.<span class="annotation-tip">Behauptung: Argumenttyp "internationaler Vergleich"</span></span> Frankreich hat 2018 ein umfassendes Smartphone-Verbot an Schulen eingeführt. Die Evaluierungen bescheinigen dem Maßnahmenpaket positive Wirkungen auf Konzentration und das Sozialklima. <span class="annotation">Wer behauptet, ein deutsches Verbot sei undurchführbar, ignoriert, dass es andernorts längst funktioniert.<span class="annotation-tip">Schlussfolgerung mit direkter Widerlegung</span></span></p>
+
+    <p><span class="annotation">Schule soll ein Ort sein, an dem junge Menschen lernen zu denken – nicht zu konsumieren.<span class="annotation-tip">Schluss-These: pointiert, neue Formulierung</span></span> Das Smartphone ist nicht das Problem; sein unkontrollierter Einzug in den Unterricht ist es. <span class="annotation">Wer Schülerinnen und Schülern eine echte Chance auf Bildung geben will, muss ihnen zunächst die Möglichkeit geben, sich zu konzentrieren. Das Ausschalten des Smartphones ist der einfachste – und überfälligste – Schritt dahin.<span class="annotation-tip">Appell + starker Abschlusssatz mit Bezug auf Titel</span></span></p>
+  </div>
+
+  <div class="infobox green">
+    <div class="infobox-title">Analyse des Musterkommentars</div>
+    <p>
+    ✓ <strong>Einleitung:</strong> Lebendiges Bild als Einstieg, klare These am Ende<br>
+    ✓ <strong>Hauptteil:</strong> 3 Hauptargumente in Steigerung (kognitiv → sozial → international)<br>
+    ✓ <strong>Gegenargument:</strong> fair eingeführt, klar entkräftet<br>
+    ✓ <strong>Argumenttypen:</strong> Faktenargument, normatives Argument, internationaler Vergleich<br>
+    ✓ <strong>Rhetorische Mittel:</strong> Antithese, Metapher ("kognitive Bremse"), Frage, Klimax<br>
+    ✓ <strong>Schluss:</strong> These in neuen Worten, Appell, starker Abschlusssatz mit Titelbezug
+    </p>
+  </div>
+</section>
+
+<!-- ── S12: FEHLER ── -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Praxis</div>
+      <h2>Typische Fehler<br>vermeiden</h2>
+    </div>
+  </div>
+
+  <p>Diese Fehler kosten in der Abiturkorrektur am meisten Punkte. Präge dir die richtige Version ein – nicht nur die falsche.</p>
+
+  <div class="fehler-grid">
+    <div class="fehler-item">
+      <div class="fehler-bad">In meinem Kommentar werde ich die Meinung vertreten, dass soziale Medien schlecht sind, und das in drei Punkten darlegen.</div>
+      <div class="fehler-good">Soziale Medien sind zu einer ernsthaften Bedrohung für die psychische Gesundheit Jugendlicher geworden – eine Bedrohung, der unsere Gesellschaft mit entschlossenem Handeln begegnen muss.</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Einerseits gibt es viele Argumente dafür. Andererseits gibt es aber auch viele Argumente dagegen. Deshalb ist es schwer zu entscheiden.</div>
+      <div class="fehler-good">Das gewichtigste Argument für ein Verbot liegt auf der Hand: [Behauptung]. [Begründung]. [Beleg]. [Schluss].</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Außerdem ist es auch so, dass man irgendwie sagen könnte, dass vielleicht mehr Geld in Bildung investiert werden sollte.</div>
+      <div class="fehler-good">Deutschland muss seine Bildungsausgaben drastisch erhöhen. Während Südkorea und Finnland jährlich über 8.000 € pro Schüler investieren, liegt Deutschland laut OECD-Daten bei unter 7.000 €.</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Zum Schluss möchte ich noch ein weiteres, wichtiges Argument nennen: [neues Argument].</div>
+      <div class="fehler-good">Das Fazit ist eindeutig: Wer die Bildungszukunft Deutschlands ernst nimmt, muss heute handeln – nicht warten, bis der nächste PISA-Schock kommt.</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Manche Menschen denken, dass X. Das ist aber falsch, weil ich das nicht glaube.</div>
+      <div class="fehler-good">Manche mögen einwenden, dass X. Dieser Einwand übersieht jedoch, dass [konkrete Widerlegung mit Beleg].</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Ich finde das Thema sehr wichtig und interessant und deswegen habe ich mich entschieden, darüber zu schreiben.</div>
+      <div class="fehler-good">[Kein Meta-Kommentar. Direkt mit dem Inhalt einsteigen.]</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Das Thema ist komplex und es gibt viele Meinungen dazu. Die Zukunft wird zeigen, wer Recht hatte.</div>
+      <div class="fehler-good">Die Weichen müssen jetzt gestellt werden. Wer noch auf den "richtigen Moment" wartet, hat ihn bereits verpasst.</div>
+    </div>
+    <div class="fehler-item">
+      <div class="fehler-bad">Erstens, zweitens, drittens, viertens, fünftens… [mechanische Aufzählung ohne Übergänge]</div>
+      <div class="fehler-good">Fließende Übergänge zwischen Argumenten mit sprachlichen Verbindungen: "Noch schwerwiegender als X ist …", "Diese Problematik setzt sich auf politischer Ebene fort: …"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── S13: BEWERTUNG ── -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Prüfung</div>
+      <h2>Bewertungs-<br>kriterien</h2>
+    </div>
+  </div>
+
+  <p>Zu wissen, wie Korrektoren urteilen, ist die halbe Miete. Diese Kriterien gelten in den meisten Bundesländern beim Deutschabitur für den Kommentar. Kenne sie auswendig und hake sie beim Überarbeiten ab.</p>
+
+  <div class="punkte-table">
+    <div class="punkte-header">
+      <span>Bewertungskriterium</span>
+      <span>Gewichtung</span>
+      <span>Max. Punkte</span>
+    </div>
+    <div class="punkte-row">
+      <div class="crit"><strong>Inhalt & Argumentation</strong> – Qualität der Argumente, Relevanz der Belege, Überzeugungskraft des Standpunkts, Auseinandersetzung mit Gegenposition</div>
+      <div class="pct">~40%</div>
+      <div class="pts">6 Pkt.</div>
+    </div>
+    <div class="punkte-row">
+      <div class="crit"><strong>Aufbau & Struktur</strong> – Klare Gliederung, sinnvoller Argumentationsaufbau (Klimax), erkennbare Einleitung/Hauptteil/Schluss, Absatzgestaltung</div>
+      <div class="pct">~20%</div>
+      <div class="pts">3 Pkt.</div>
+    </div>
+    <div class="punkte-row">
+      <div class="crit"><strong>Sprache & Stil</strong> – Treffendes Vokabular, Variationsreichtum, rhetorische Mittel, Kohäsion, angemessener Kommentar-Ton</div>
+      <div class="pct">~25%</div>
+      <div class="pts">4 Pkt.</div>
+    </div>
+    <div class="punkte-row">
+      <div class="crit"><strong>Rechtschreibung & Grammatik</strong> – Orthographie, Interpunktion, Grammatik</div>
+      <div class="pct">~15%</div>
+      <div class="pts">2 Pkt.</div>
+    </div>
+    <div style="background:rgba(201,168,76,0.1); display:grid; grid-template-columns:3fr 1fr 1fr; padding:14px 20px; gap:20px; border-top:2px solid var(--gold);">
+      <strong>Gesamt</strong>
+      <span style="font-family:var(--mono);font-size:13px;color:#666">100%</span>
+      <strong style="font-family:var(--mono);font-size:15px;color:var(--gold)">15 Pkt.</strong>
+    </div>
+  </div>
+
+  <h3>Interaktive Abschluss-Checkliste</h3>
+  <p>Hake diese Punkte vor dem Abgeben ab. Wenn du alle Punkte abgehakt hast, bist du auf dem Weg zu 15 Notenpunkten:</p>
+
+  <ul class="checklist" id="final-checklist">
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Meine These ist in der Einleitung klar und unmissverständlich formuliert</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Mein Einstieg ist packend (kein "In diesem Kommentar möchte ich…")</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich habe mindestens drei eigenständige Argumente im Hauptteil</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Jedes Argument folgt dem BBES-Prinzip (Behauptung–Begründung–Beleg–Schluss)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Meine Argumente sind vom schwächsten zum stärksten angeordnet (Klimax)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich habe ein Gegenargument aufgegriffen und überzeugend entkräftet</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich nutze mindestens zwei verschiedene Argumentationstypen</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich verwende mindestens 2–3 gezielte rhetorische Mittel</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Mein Schluss enthält keine neuen Argumente</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Mein Abschlusssatz ist stark, prägnant und einprägsam</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich wechsle die Position im Text nirgendwo ("sowohl als auch" im Schluss)</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Die Übergänge zwischen Absätzen sind sprachlich ausgearbeitet (keine bloßen "Außerdem")</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich habe auf Umgangssprache, Füllwörter und Allgemeinplätze verzichtet</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Ich habe den Text auf Rechtschreib- und Grammatikfehler durchgelesen</span></li>
+    <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Der Text liest sich als kohärentes Ganzes, nicht als Liste von Punkten</span></li>
+  </ul>
+  <div id="checklist-score" style="font-family:var(--mono);font-size:12px;color:var(--gold);margin-top:8px;letter-spacing:1px;"></div>
+</section>
+
+<!-- ── S14: ZEITMANAGEMENT ── -->
+<section class="section" id="s14">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Prüfungstag</div>
+      <h2>Schreibplan &amp;<br>Zeitmanagement</h2>
+    </div>
+  </div>
+
+  <p>Im Abitur läuft die Uhr. Ohne einen klaren Schreibplan verlierst du kostbare Zeit beim Stieren auf ein leeres Blatt oder beim Nachdenken über die Struktur, wenn du eigentlich schreiben solltest. Verinnerliche diesen Plan:</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">5'</div>
+      <div class="tl-content">
+        <h4>Phase 1: Aufgabe lesen & verstehen</h4>
+        <p>Lies die Aufgabenstellung zweimal. Unterstreiche: Was ist das Thema? Welche Textsorte wird verlangt? Gibt es einen Ausgangstext? Was ist die Schreibsituation (Leserbrief? Zeitungskommentar?)? Ignoriere diese Phase nicht – falsch verstehen kostet alle Punkte.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">10'</div>
+      <div class="tl-content">
+        <h4>Phase 2: Brainstorming & Materialsammlung</h4>
+        <p>Schreibe in 5–7 Minuten alles auf, was dir zu dem Thema einfällt: Argumente, Gegenargumente, Beispiele, Zahlen, Namen, Ereignisse. Bewertet wird der endgültige Text – das Brainstorming-Blatt ist dein privater Werkzeugkasten.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">10'</div>
+      <div class="tl-content">
+        <h4>Phase 3: These & Gliederung festlegen</h4>
+        <p>Entscheide jetzt: Was ist meine These? Welche 3 Argumente nehme ich? In welcher Reihenfolge? Notiere eine kurze Gliederung auf dem Konzeptpapier. Das kostet 5–8 Minuten und spart 30 Minuten später.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">55'</div>
+      <div class="tl-content">
+        <h4>Phase 4: Schreiben des Reinentwurfs</h4>
+        <p>Jetzt schreiben – zügig und nach Plan. Fange nicht mit der Einleitung an, wenn du dich dort festbeißt: Schreibe notfalls den Hauptteil zuerst und füge die Einleitung später ein. Wichtig: Nicht innehalten, um zu zweifeln. Schreiben, schreiben, schreiben.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">10'</div>
+      <div class="tl-content">
+        <h4>Phase 5: Überarbeitung & Korrekturlesen</h4>
+        <p>Lies den Text einmal komplett durch. Prüfe: Ist die These klar? Habe ich ein Gegenargument? Sind die Übergänge gut? Dann: Rechtschreibung, Kommasetzung, Grammatik. Streiche Füllwörter. Verbessere schlichte Worte durch präzisere.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="infobox gold">
+    <div class="infobox-title">★ Der wichtigste Zeit-Tipp</div>
+    <p>Plane die <strong>Überarbeitungsphase verbindlich ein</strong>. Wer schreibt, bis die Klingel geht, hat keine Zeit mehr, Fehler zu korrigieren, die oft 2–3 Punkte kosten. Lieber ein etwas kürzerer Text mit Überarbeitung als ein langer Text voller Flüchtigkeitsfehler.</p>
+  </div>
+
+  <h3>Umfang: Wie lang soll ein Kommentar sein?</h3>
+  <p>Eine typische Vorgabe im Abitur ist "ca. 500–700 Wörter" oder "ca. 400–600 Wörter". Halte dich an diese Vorgabe. Zu kurz (unter 80% der Mindestlänge) signalisiert, dass du nicht genug zu sagen hattest. Zu lang (über 130% der Maximallänge) signalisiert Planlosigkeit und kostet ebenfalls Punkte.</p>
+  <p>Als Faustregel gilt: Ein guter Abiturkommentar hat in der Regel <strong>4–6 Absätze</strong> und ist zwischen <strong>450 und 650 Wörter</strong> lang – natürlich je nach Aufgabenstellung und Zeitvorgabe.</p>
+</section>
+
+<!-- ── S15: QUIZ ── -->
+<section class="section" id="s15">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <div class="section-title-wrap">
+      <div class="section-kicker">Selbsttest</div>
+      <h2>Wissenstest</h2>
+    </div>
+  </div>
+
+  <p>Prüfe dein Wissen. Beantworte alle Fragen – am Ende siehst du dein Ergebnis und weißt, welche Abschnitte du nochmal durcharbeiten solltest.</p>
+
+  <div class="quiz-wrap" id="quiz">
+
+    <div class="quiz-q" data-correct="1">
+      <div class="quiz-q-text">1. Welches Merkmal unterscheidet den Kommentar am deutlichsten von der Erörterung?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Im Kommentar werden Pro- und Contra-Argumente gleichgewichtig abgewogen.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Im Kommentar wird konsequent ein Standpunkt vertreten – keine ausgewogene Abwägung.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Im Kommentar darf man keine eigene Meinung äußern.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Der Kommentar hat keine feste Struktur.</li>
+      </ul>
+      <div class="quiz-feedback">Im Kommentar nimmst du klar Stellung zu einer Frage und verteidigst diesen Standpunkt mit Argumenten. Eine ausgewogene Abwägung ist die Aufgabe der Erörterung, nicht des Kommentars.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="2">
+      <div class="quiz-q-text">2. Wofür steht das "B" in der BBES-Methode?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Beweis</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Bezug</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Begründung (nach Behauptung)</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Basis</li>
+      </ul>
+      <div class="quiz-feedback">BBES steht für: Behauptung – Begründung – Beispiel/Beleg – Schlussfolgerung. Das zweite B steht für Begründung: Warum gilt deine Behauptung?</div>
+    </div>
+
+    <div class="quiz-q" data-correct="3">
+      <div class="quiz-q-text">3. Welcher Argumentationstyp beruft sich auf Zahlen, Studien und überprüfbare Tatsachen?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Normatives Argument</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Prognostisches Argument</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Analogie-Argument</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Faktenargument</li>
+      </ul>
+      <div class="quiz-feedback">Das Faktenargument stützt sich auf Daten, Statistiken, Studien und historisch belegbare Ereignisse. Es ist besonders stark, weil es empirisch überprüfbar ist.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="1">
+      <div class="quiz-q-text">4. Welches Prinzip beschreibt die optimale Reihenfolge der Argumente im Hauptteil?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Antiklimax: vom stärksten zum schwächsten Argument</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Klimax: vom schwächsten zum stärksten Argument</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Alphabetische Reihenfolge nach Argumenttyp</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Zufällige Reihenfolge je nach Eingebung</li>
+      </ul>
+      <div class="quiz-feedback">Die Klimax (Steigerung) ordnet Argumente vom schwächsten zum stärksten. So bleibt das überzeugendste Argument beim Leser zuletzt im Gedächtnis – psychologisch sehr wirkungsvoll.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="0">
+      <div class="quiz-q-text">5. Was ist beim Einbringen eines Gegenarguments zu beachten?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Das Gegenargument fair und stark formulieren – und dann überzeugend entkräften.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Das Gegenargument möglichst schwach formulieren, damit es leichter zu widerlegen ist.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Gegenargumente sollten im Kommentar gar nicht genannt werden.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Das Gegenargument am Ende des Kommentars ohne Widerlegung stehen lassen.</li>
+      </ul>
+      <div class="quiz-feedback">Das Gegenargument fair und stark zu formulieren (kein "Strohmann") und dann zu entkräften zeigt intellektuelle Reife. Das ist genau der Unterschied zwischen einem 12-Punkte- und einem 15-Punkte-Kommentar.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="2">
+      <div class="quiz-q-text">6. Welche Aussage zum Schluss eines Kommentars ist FALSCH?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Im Schluss darf man eine Forderung oder einen Appell formulieren.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Im Schluss sollte man die These in neuen Worten aufgreifen.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Im Schluss ist ein guter Ort, um noch ein zusätzliches, starkes Argument einzubringen.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Der Abschlusssatz sollte prägnant und einprägsam formuliert sein.</li>
+      </ul>
+      <div class="quiz-feedback">Im Schluss dürfen KEINE neuen Argumente eingebracht werden. Das ist einer der häufigsten und kostspieligsten Fehler im Abiturkommentar.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="3">
+      <div class="quiz-q-text">7. Welches rhetorische Mittel liegt vor: "Wir schweigen. Wir warten. Wir verlieren."</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Antithese</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Metapher</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Ironie</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Anapher</li>
+      </ul>
+      <div class="quiz-feedback">Die Anapher ist die Wiederholung eines Wortes oder einer Phrase am Satzbeginn. Hier beginnt jeder Satz mit "Wir" – das erzeugt Rhythmus und Eindringlichkeit.</div>
+    </div>
+
+    <div class="quiz-q" data-correct="0">
+      <div class="quiz-q-text">8. Welche Formulierung eignet sich am besten als These in einer Einleitung?</div>
+      <ul class="quiz-options">
+        <li class="quiz-opt" onclick="answerQuiz(this,0)">Das Smartphone-Verbot an Schulen ist überfällig und muss bundesweit eingeführt werden.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,1)">Das Thema Smartphone in der Schule hat viele Aspekte, die man bedenken sollte.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,2)">Ich werde in diesem Kommentar über Smartphones in der Schule schreiben.</li>
+        <li class="quiz-opt" onclick="answerQuiz(this,3)">Ob Smartphones in der Schule erlaubt sein sollten, ist eine schwierige Frage.</li>
+      </ul>
+      <div class="quiz-feedback">Eine gute These ist klar, eindeutig und debattierbar. Nur Option A formuliert einen konkreten, verteidigbaren Standpunkt – alle anderen schwanken oder meta-kommentieren.</div>
+    </div>
+
+    <button onclick="showQuizResult()" style="margin-top:16px;padding:14px 32px;background:var(--ink);color:var(--paper);border:2px solid var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='var(--gold)';this.style.color='var(--ink)'" onmouseout="this.style.background='var(--ink)';this.style.color='var(--paper)'">Auswertung anzeigen</button>
+
+    <div class="quiz-score-bar" id="quiz-result">
+      <div>
+        <div class="score-num" id="quiz-score-num">–</div>
+        <div class="score-label">von 8 richtig</div>
+      </div>
+      <div id="quiz-verdict" style="font-family:var(--body);font-size:17px;max-width:400px;line-height:1.5;"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <span>Deutsch Abitur · Der Kommentar · Vollständiger Lernkurs</span>
+  <span>15 Abschnitte · Interaktiv</span>
+</footer>
+
+</main>
+
+<div id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ─── DARK MODE ───
+function toggleDark() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+  document.getElementById('dark-icon').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('dark-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// Apply saved theme on load
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    document.documentElement.classList.add('dark');
+    document.addEventListener('DOMContentLoaded', () => {
+      const icon = document.getElementById('dark-icon');
+      const label = document.getElementById('dark-label');
+      if (icon) icon.textContent = '☀️';
+      if (label) label.textContent = 'Light Mode';
+    });
+  }
+})();
+
+// ─── SCROLL & PROGRESS ───
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#nav-list a');
+const progFill = document.getElementById('progress-fill');
+const progPct = document.getElementById('prog-pct');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+sections.forEach(s => observer.observe(s));
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.round((scrollTop / docH) * 100);
+  progFill.style.width = pct + '%';
+  progPct.textContent = pct + '%';
+
+  document.getElementById('scroll-top').classList.toggle('show', scrollTop > 300);
+
+  // Active nav link
+  let currentId = '';
+  sections.forEach(s => {
+    if (s.getBoundingClientRect().top <= 120) currentId = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+});
+
+// ─── STRUCT TOGGLE ───
+function toggleStruct(block) {
+  const detail = block.nextElementSibling;
+  if (detail && detail.classList.contains('struct-detail')) {
+    detail.classList.toggle('open');
+  }
+}
+
+// ─── TABS ───
+function switchTab(btn, paneId) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const wrap = btn.closest('.tabs-wrap');
+  wrap.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(paneId).classList.add('active');
+}
+
+// ─── CHECKLIST ───
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  updateChecklistScore();
+}
+
+function updateChecklistScore() {
+  const all = document.querySelectorAll('#final-checklist li');
+  const done = document.querySelectorAll('#final-checklist li.checked').length;
+  const el = document.getElementById('checklist-score');
+  if (done === 0) { el.textContent = ''; return; }
+  const pct = Math.round((done / all.length) * 100);
+  let msg = '';
+  if (pct < 50) msg = ' – Noch viel zu tun!';
+  else if (pct < 80) msg = ' – Guter Fortschritt!';
+  else if (pct < 100) msg = ' – Fast da!';
+  else msg = ' – ★ Bereit für 15 Punkte!';
+  el.textContent = done + ' / ' + all.length + ' (' + pct + '%' + ')' + msg;
+}
+
+// ─── PHRASE COPY ───
+function copyPhrase(li) {
+  const text = li.textContent.replace('→','').trim();
+  navigator.clipboard.writeText(text).catch(() => {});
+  const toast = document.getElementById('copy-toast');
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 1600);
+}
+
+// ─── QUIZ ───
+let quizAnswers = {};
+
+function answerQuiz(opt, index) {
+  const q = opt.closest('.quiz-q');
+  if (q.classList.contains('answered')) return;
+  q.classList.add('answered');
+  const correct = parseInt(q.dataset.correct);
+  const opts = q.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('disabled'));
+  const feedback = q.querySelector('.quiz-feedback');
+  const qIndex = [...document.querySelectorAll('.quiz-q')].indexOf(q);
+
+  if (index === correct) {
+    opt.classList.add('selected-correct');
+    q.classList.add('correct');
+    feedback.classList.add('correct-fb');
+    feedback.innerHTML = '✓ Richtig! ' + feedback.innerHTML;
+    quizAnswers[qIndex] = true;
+  } else {
+    opt.classList.add('selected-wrong');
+    opts[correct].classList.add('reveal-correct');
+    q.classList.add('wrong');
+    feedback.classList.add('wrong-fb');
+    feedback.innerHTML = '✗ Leider falsch. ' + feedback.innerHTML;
+    quizAnswers[qIndex] = false;
+  }
+  feedback.classList.add('show');
+}
+
+function showQuizResult() {
+  const total = document.querySelectorAll('.quiz-q').length;
+  const correct = Object.values(quizAnswers).filter(Boolean).length;
+  const bar = document.getElementById('quiz-result');
+  const num = document.getElementById('quiz-score-num');
+  const verdict = document.getElementById('quiz-verdict');
+  num.textContent = correct + '/' + total;
+  bar.classList.add('show');
+  let msg = '';
+  if (correct === total) msg = '🏆 Perfekt! Du hast alles verstanden. Du bist bereit für 15 Punkte.';
+  else if (correct >= 6) msg = '✓ Sehr gut! Nur noch kleine Lücken – wiederhole die Abschnitte, bei denen du gezögert hast.';
+  else if (correct >= 4) msg = 'Solide Basis, aber noch Lernbedarf. Geh die Abschnitte 2, 6 und 7 nochmal durch.';
+  else msg = 'Zurück an den Start! Lies die Kapitel gründlich durch – du wirst es verstehen.';
+  verdict.textContent = msg;
+}
+</script>
+</body>
+</html>
